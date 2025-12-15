@@ -1,0 +1,51 @@
+# --- DÉPENDANCES ---
+node_modules/
+package-lock.json
+# On garde package-lock.json si on veut figer les versions, 
+# mais souvent on l'ignore en dev solo pour éviter les conflits OS.
+# À vous de voir. Standard : on le garde, mais node_modules JAMAIS.
+
+# --- ENVIRONNEMENT & SECRETS (TRÈS IMPORTANT) ---
+.env
+.env.local
+.env.*.local
+*.pem
+
+# --- LOGS ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# --- SYSTÈME D'EXPLOITATION ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- IDE (VS Code, JetBrains) ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- FRONTEND (Vite/React) ---
+# Dossiers de build (générés par npm run build)
+wavechat-frontend/dist/
+wavechat-frontend/dist-ssr/
+wavechat-frontend/coverage/
+
+# --- BACKEND (Node/Docker) ---
+# Fichiers uploadés (on ne veut pas versionner les PDF de test)
+wavechat-backend/uploads/*
+!wavechat-backend/uploads/.gitkeep
+
+# Données Docker (si jamais vous mappez un volume localement)
+wavechat-backend/pgdata/
+wavechat-backend/postgres_data/
+
+# --- DIVERS ---
+dist/
+build/
+temp/
+tmp/

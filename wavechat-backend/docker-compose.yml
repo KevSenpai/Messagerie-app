@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # Service Base de Données
+  postgres:
+    image: postgres:15-alpine
+    container_name: wavechat_db
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persistance des données
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # Script d'init auto
+    networks:
+      - wavechat-network
+
+  # Service Backend Node.js
+  backend:
+    build: .
+    container_name: wavechat_backend
+    ports:
+      - "5001:5000"
+    volumes:
+      - .:/app # Hot-reload: lie votre dossier local au conteneur
+      - /app/node_modules # Empêche d'écraser les node_modules du conteneur
+    depends_on:
+      - postgres
+    environment:
+      - DB_HOST=postgres # Important : le nom du service ci-dessus
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - DB_PORT=${DB_PORT}
+      - PORT=${PORT}
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      - JWT_ACCESS_EXPIRES_IN=${JWT_ACCESS_EXPIRES_IN}
+      - JWT_REFRESH_EXPIRES_IN=${JWT_REFRESH_EXPIRES_IN}
+    networks:
+      - wavechat-network
+
+volumes:
+  postgres_data:
+
+networks:
+  wavechat-network:
+    driver: bridge

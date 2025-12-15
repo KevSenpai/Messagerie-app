@@ -1,0 +1,9 @@
+# Dépendances
+/node_modules
+
+# Fichiers d'environnement
+.env
+
+# Logs
+npm-debug.log
+yarn-error.log
